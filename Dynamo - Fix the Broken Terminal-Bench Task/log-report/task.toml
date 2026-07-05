@@ -1,0 +1,29 @@
+schema_version = "1.3"
+
+[task]
+name = "dynamo/log-report"
+description = "Parse an web server access log into a structural, verified aggregate JSON summary report."
+authors = [{ name = "Dynamo Engineer", email = "engineer@dynamo.ai" }]
+keywords = ["parsing", "log-analysis", "json", "data-extraction"]
+
+[metadata]
+difficulty_explanation = "Requires strict regex pattern matching over log lines and correctly structured JSON accumulation."
+category = "software-engineering"
+
+[agent]
+timeout_sec = 180.0
+user = "agent"
+
+[verifier]
+timeout_sec = 60.0
+user = "root"
+
+[environment]
+network_mode = "no-network"
+build_timeout_sec = 600.0
+docker_image = "ubuntu:22.04@sha256:607e961ae8ee4fc234c1f868ed18f328f47e62d4957e84ca3b7a2bb373be143c"
+os = "linux"
+cpus = 1
+memory_mb = 2048
+storage_mb = 5120
+gpus = 0
